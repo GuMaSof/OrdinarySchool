@@ -1,0 +1,122 @@
+﻿using Microsoft.Data.SqlClient;
+using OrdinarySchool.Data;
+using OrdinarySchool.Models;
+using System.Collections;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
+using static System.Net.Mime.MediaTypeNames;
+using static System.Runtime.InteropServices.JavaScript.JSType;
+
+namespace OrdinaryScool
+{
+    internal class Program
+    {
+        static void Main(string[] args)
+        {
+            bool menuBool = true;
+            while (menuBool)
+            {
+                //Will help with queries later.
+                
+
+                Console.WriteLine("Welcome to the School database!");
+                //Communication for the main menu to the user so that it is known what buttons to press.
+                Console.WriteLine("Press [1] to access student data.");
+                Console.WriteLine("Press [2] to access staff data.");
+                Console.WriteLine("Press [3] to leave the database.");
+                //Here the users choice is put into a variable to be used later.
+                string inputString1 = Console.ReadLine();
+                int inputNumber1;
+                //Conversion and testing of the input value that has been received by the user.
+                bool converted1 = int.TryParse(inputString1, out inputNumber1);
+                if (converted1 == true)
+                {
+                    switch (inputNumber1)
+                    {
+                        case 1:
+                            Console.WriteLine("Would you like to see data for students or staff?");
+                            Console.WriteLine("Press [1] to access all student data.");
+                            Console.WriteLine("Press [2] to access data for a specific class");
+
+                            Console.WriteLine("Press [3] to add students to database.");
+                            Console.WriteLine("Press [4] to return to main menu.");
+
+                            //Necessary for helping the code blocks in case 1 and 2 to access student data.
+                            var dataContext = new OrdinarySchoolDbContext();
+                            var unorderedStudents = dataContext.Students.ToList();
+
+                            string inputString2 = Console.ReadLine();
+                            int inputNumber2;
+
+                            bool converted2 = int.TryParse(inputString2, out inputNumber2);
+                            if (converted2 == true)
+                            {
+                                switch (inputNumber2)
+                                {//Designed to print out all of the data of students into the console on command, and order them aphabetically.
+                                    case 1:
+                                        
+                                        IEnumerable<Student> orderedStudents = unorderedStudents.OrderBy(student => student.FirstName);
+
+                                        foreach (var student in orderedStudents)
+                                        {
+                                            Console.WriteLine(student.FirstName);
+                                            Console.WriteLine(student.LastName);
+                                            Console.WriteLine(student.PersonalId);
+                                            //Separates the entries from eachother when they're printed.
+                                            Console.WriteLine("----------------");
+                                        }
+                                        break;
+                                    case 2:
+                                        //This one has to more complicated than the one above. Likely requiring some additional user input to specify choice.
+
+                                        //Communication telling the user to choose a class.
+                                        Console.WriteLine("Choose a class among the following");
+                                        Console.WriteLine("----------------");
+                                        var classes = dataContext.Classes.ToList();
+                                        //Prints out classes for the user to see before making a choice 
+                                        foreach (var schoolClass in classes)
+                                        {
+                                            Console.WriteLine(schoolClass.ClassName);
+                                        }
+                                        Console.WriteLine("----------------");
+                                        //Variable that stores the choice of the user.
+                                        string chosenClass = Console.ReadLine();
+                                        //Structure that verifies if the input is truly one of the classes.
+                                        foreach (var schoolClass in classes)
+                                        {
+                                            if (chosenClass == schoolClass.ClassName)
+                                            {
+                                                //Structure intended to print out the information of all students in the class.
+                                                foreach (var student in unorderedStudents)
+                                                {
+                                                    
+                                                }
+                                                
+                                            }
+                                        }
+                                        break;
+                                    case 3:
+                                        break;
+                                    case 4:
+                                        break;
+                                }
+                            }
+                            break;
+                        case 2:
+
+
+                            break;
+                        case 3:
+                            //This turns the menu off and with it the entire console program that we have here.
+                            menuBool = false;
+                            break;
+                    }
+                }
+                else
+                {
+                    //Error message.
+                    Console.WriteLine("Error! Input value for menu navigation not a number.");
+                }
+            }
+        }
+    }
+}
