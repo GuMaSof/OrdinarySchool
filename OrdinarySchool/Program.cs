@@ -17,7 +17,8 @@ namespace OrdinaryScool
             while (menuBool)
             {
                 //Will help with queries later.
-                
+                //Necessary for helping the code blocks in case 1 and 2 to access student data.
+                var dataContext = new OrdinarySchoolDbContext();
 
                 Console.WriteLine("Welcome to the School database!");
                 //Communication for the main menu to the user so that it is known what buttons to press.
@@ -41,8 +42,7 @@ namespace OrdinaryScool
                             Console.WriteLine("Press [3] to add students to database.");
                             Console.WriteLine("Press [4] to return to main menu.");
 
-                            //Necessary for helping the code blocks in case 1 and 2 to access student data.
-                            var dataContext = new OrdinarySchoolDbContext();
+                            
                             var unorderedStudents = dataContext.Students.Include(s => s.Class).ToList();
                             var orderedStudents = from unStudent in unorderedStudents orderby unStudent.FirstName select unStudent;
 
@@ -79,10 +79,13 @@ namespace OrdinaryScool
                                         Console.WriteLine("----------------");
                                         //Variable that stores the choice of the user.
                                         string chosenClass = Console.ReadLine();
+                                        //Scales input up so that user is provided with access regardless of whether letters are small or not.
+                                        string upperChosenClass = chosenClass.ToUpper();
                                         //Structure that verifies if the input is truly one of the classes.
                                         foreach (var student in unorderedStudents)
                                         {
-                                            if (student.Class.ClassName == chosenClass)
+                                            string classNameUpper = student.Class.ClassName.ToUpper();
+                                            if (classNameUpper == upperChosenClass)
                                             {
                                                 Console.WriteLine(student.FirstName);
                                                 Console.WriteLine(student.LastName);
@@ -91,6 +94,7 @@ namespace OrdinaryScool
                                         }
                                         break;
                                     case 3:
+
                                         break;
                                     case 4:
                                         break;
