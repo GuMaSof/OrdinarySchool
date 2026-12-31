@@ -111,14 +111,29 @@ namespace OrdinaryScool
                             Console.WriteLine("Press [2] Choose a specific profession.");
                             //I must design selection-structure below in order offer more options concerning the staff-related data.
 
-                            //This is the groundwork for case 1.
-                            var unordererdStaff = dataContext.Employees.ToList();
+                            //Here we'll put a selection structure.
+                            string inputString3 = Console.ReadLine();
+                            int inputNumber3;
 
-                            foreach (var employee in unordererdStaff)
+                            bool converted3 = int.TryParse(inputString3, out inputNumber3);
+
+                            //Here we'll put the switch statement
+                            switch (inputNumber3)
                             {
-                                Console.WriteLine(employee.EmployeeName);
-                                Console.WriteLine(employee.Profession);
+                                case 1:
+                                    //This is the groundwork for case 1.
+                                    var unordererdStaff = dataContext.Employees.ToList();
+
+                                    foreach (var employee in unordererdStaff)
+                                    {
+                                        Console.WriteLine(employee.EmployeeName);
+                                        Console.WriteLine(employee.Profession);
+                                    }
+                                    break;
+                                case 2:
+                                    break;
                             }
+                            
                             break;
                         case 3:
                             //This turns the menu off and with it the entire console program that we have here.
