@@ -43,10 +43,6 @@ public partial class OrdinarySchoolDbContext : DbContext
             entity.HasOne(d => d.Employee).WithMany(p => p.Classes)
                 .HasForeignKey(d => d.EmployeeId)
                 .HasConstraintName("FK_Class_Employee");
-
-            entity.HasOne(d => d.Student).WithMany(p => p.Classes)
-                .HasForeignKey(d => d.StudentId)
-                .HasConstraintName("FK_Class_Student");
         });
 
         modelBuilder.Entity<Employee>(entity =>
@@ -94,6 +90,8 @@ public partial class OrdinarySchoolDbContext : DbContext
             entity.Property(e => e.FirstName).HasMaxLength(50);
             entity.Property(e => e.LastName).HasMaxLength(50);
             entity.Property(e => e.PersonalId).HasMaxLength(50);
+
+            entity.HasOne(d => d.Class).WithMany(p => p.Students).HasForeignKey(d => d.ClassId);
         });
 
         OnModelCreatingPartial(modelBuilder);

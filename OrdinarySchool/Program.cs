@@ -2,6 +2,7 @@
 using OrdinarySchool.Data;
 using OrdinarySchool.Models;
 using System.Collections;
+using Microsoft.EntityFrameworkCore;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -42,7 +43,8 @@ namespace OrdinaryScool
 
                             //Necessary for helping the code blocks in case 1 and 2 to access student data.
                             var dataContext = new OrdinarySchoolDbContext();
-                            var unorderedStudents = dataContext.Students.ToList();
+                            var unorderedStudents = dataContext.Students.Include(s => s.Class).ToList();
+                            var orderedStudents = from unStudent in unorderedStudents orderby unStudent.FirstName select unStudent;
 
                             string inputString2 = Console.ReadLine();
                             int inputNumber2;
@@ -53,9 +55,6 @@ namespace OrdinaryScool
                                 switch (inputNumber2)
                                 {//Designed to print out all of the data of students into the console on command, and order them aphabetically.
                                     case 1:
-                                        
-                                        IEnumerable<Student> orderedStudents = unorderedStudents.OrderBy(student => student.FirstName);
-
                                         foreach (var student in orderedStudents)
                                         {
                                             Console.WriteLine(student.FirstName);
@@ -81,16 +80,13 @@ namespace OrdinaryScool
                                         //Variable that stores the choice of the user.
                                         string chosenClass = Console.ReadLine();
                                         //Structure that verifies if the input is truly one of the classes.
-                                        foreach (var schoolClass in classes)
+                                        foreach (var student in unorderedStudents)
                                         {
-                                            if (chosenClass == schoolClass.ClassName)
+                                            if (student.Class.ClassName == chosenClass)
                                             {
-                                                //Structure intended to print out the information of all students in the class.
-                                                foreach (var student in unorderedStudents)
-                                                {
-                                                    
-                                                }
-                                                
+                                                Console.WriteLine(student.FirstName);
+                                                Console.WriteLine(student.LastName);
+                                                Console.WriteLine(student.PersonalId);
                                             }
                                         }
                                         break;
