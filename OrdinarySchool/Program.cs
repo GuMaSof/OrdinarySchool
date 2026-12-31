@@ -35,6 +35,7 @@ namespace OrdinaryScool
                     switch (inputNumber1)
                     {
                         case 1:
+                            //Användaren får välja om de vill se studenterna sorterade på för- eller efternamn och om det ska vara stigande eller fallande sortering.
                             Console.WriteLine("Would you like to see data for students or staff?");
                             Console.WriteLine("Press [1] to access all student data.");
                             Console.WriteLine("Press [2] to access data for a specific class");
@@ -102,8 +103,9 @@ namespace OrdinaryScool
                             }
                             break;
                         case 2:
-
-
+                            /*var unorderedStudents = dataContext.Students.Include(s => s.Class).ToList();
+                            var orderedStudents = from unStudent in unorderedStudents orderby unStudent.FirstName select unStudent;*/
+                            var 
                             break;
                         case 3:
                             //This turns the menu off and with it the entire console program that we have here.
