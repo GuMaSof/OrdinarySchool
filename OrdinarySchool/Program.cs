@@ -103,9 +103,10 @@ namespace OrdinaryScool
                             }
                             break;
                         case 2:
-                            /*var unorderedStudents = dataContext.Students.Include(s => s.Class).ToList();
-                            var orderedStudents = from unStudent in unorderedStudents orderby unStudent.FirstName select unStudent;*/
-                            var 
+                            //Användaren får välja om denna vill se alla anställda, eller bara inom en av kategorierna så som ex lärare.
+
+                            
+                            var unordererdStaff = dataContext.Employees.ToList();
                             break;
                         case 3:
                             //This turns the menu off and with it the entire console program that we have here.
