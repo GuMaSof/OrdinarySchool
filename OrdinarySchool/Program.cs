@@ -105,8 +105,20 @@ namespace OrdinaryScool
                         case 2:
                             //Användaren får välja om denna vill se alla anställda, eller bara inom en av kategorierna så som ex lärare.
 
-                            
+                            //I must design a communication structure of several Console.WriteLine-statements to establish a larger message to the user here.
+                            Console.WriteLine("Do you wish to see all employees, or only those of a certain profession?");
+                            Console.WriteLine("Press [1] to access the information of all employees.");
+                            Console.WriteLine("Press [2] Choose a specific profession.");
+                            //I must design selection-structure below in order offer more options concerning the staff-related data.
+
+                            //This is the groundwork for case 1.
                             var unordererdStaff = dataContext.Employees.ToList();
+
+                            foreach (var employee in unordererdStaff)
+                            {
+                                Console.WriteLine(employee.EmployeeName);
+                                Console.WriteLine(employee.Profession);
+                            }
                             break;
                         case 3:
                             //This turns the menu off and with it the entire console program that we have here.
