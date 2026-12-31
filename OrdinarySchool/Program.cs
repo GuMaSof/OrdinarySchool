@@ -116,14 +116,12 @@ namespace OrdinaryScool
                             int inputNumber3;
 
                             bool converted3 = int.TryParse(inputString3, out inputNumber3);
-
+                            //This is the groundwork for case 1.
+                            var unordererdStaff = dataContext.Employees.ToList();
                             //Here we'll put the switch statement
                             switch (inputNumber3)
                             {
                                 case 1:
-                                    //This is the groundwork for case 1.
-                                    var unordererdStaff = dataContext.Employees.ToList();
-
                                     foreach (var employee in unordererdStaff)
                                     {
                                         Console.WriteLine(employee.EmployeeName);
@@ -131,6 +129,29 @@ namespace OrdinaryScool
                                     }
                                     break;
                                 case 2:
+
+                                    //Communication board
+                                    Console.WriteLine("Which category of employees do you wish to see?");
+                                    Console.WriteLine("Press [1] for teachers.");
+                                    Console.WriteLine("Press [2] for the principal.");
+
+                                    Console.WriteLine("Press [3] for administrators.");
+                                    Console.WriteLine("Press [4] for cooks.");
+                                    Console.WriteLine("Press [5] for technicians.");
+                                    //Input structure
+                                    string userChoice = Console.ReadLine();
+
+                                    //Selection structure
+
+                                    foreach (var employee in unordererdStaff)
+                                    {
+                                        
+                                        if (employee.Profession == userChoice)
+                                        {
+                                            Console.WriteLine(employee.EmployeeName);
+                                            Console.WriteLine(employee.Profession);
+                                        }
+                                    }
                                     break;
                             }
                             
