@@ -2,6 +2,7 @@
 using OrdinarySchool.Data;
 using OrdinarySchool.Models;
 using System.Collections;
+using Microsoft.EntityFrameworkCore;
 using static Microsoft.EntityFrameworkCore.DbLoggerCategory.Database;
 using static System.Net.Mime.MediaTypeNames;
 using static System.Runtime.InteropServices.JavaScript.JSType;
@@ -42,7 +43,7 @@ namespace OrdinaryScool
 
                             //Necessary for helping the code blocks in case 1 and 2 to access student data.
                             var dataContext = new OrdinarySchoolDbContext();
-                            var unorderedStudents = dataContext.Students.ToList();
+                            var unorderedStudents = dataContext.Students.Include(s => s.Class).ToList();
                             var orderedStudents = from unStudent in unorderedStudents orderby unStudent.FirstName select unStudent;
 
                             string inputString2 = Console.ReadLine();
