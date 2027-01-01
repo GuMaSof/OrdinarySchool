@@ -138,19 +138,76 @@ namespace OrdinaryScool
                                     Console.WriteLine("Press [3] for administrators.");
                                     Console.WriteLine("Press [4] for cooks.");
                                     Console.WriteLine("Press [5] for technicians.");
+                                    Console.WriteLine("Press [6] to head back to main menu.");
                                     //Input structure
                                     string userChoice = Console.ReadLine();
-
+                                    int inputNumber4;
+                                    bool converted4 = int.TryParse(userChoice, out inputNumber4);
                                     //Selection structure
-
-                                    foreach (var employee in unordererdStaff)
+                                    switch (inputNumber4)
                                     {
-                                        
-                                        if (employee.Profession == userChoice)
-                                        {
-                                            Console.WriteLine(employee.EmployeeName);
-                                            Console.WriteLine(employee.Profession);
-                                        }
+                                        case 1:
+                                            //teachers.
+                                            foreach (var employee in unordererdStaff)
+                                            {
+                                                string professionUpper = employee.Profession.ToUpper();
+                                                if (professionUpper == "TEACHER")
+                                                {
+                                                    Console.WriteLine(employee.EmployeeName);
+                                                    Console.WriteLine(employee.Profession);
+                                                }
+                                            }
+                                            break;
+                                        case 2:
+                                            //principal
+                                            foreach (var employee in unordererdStaff)
+                                            {
+                                                string professionUpper = employee.Profession.ToUpper();
+                                                if (professionUpper == "PRINCIPAL")
+                                                {
+                                                    Console.WriteLine(employee.EmployeeName);
+                                                    Console.WriteLine(employee.Profession);
+                                                }
+                                            }
+                                            break;
+                                        case 3:
+                                            //administrators
+                                            foreach (var employee in unordererdStaff)
+                                            {
+                                                string professionUpper = employee.Profession.ToUpper();
+                                                if (professionUpper == "ADMINISTRATOR")
+                                                {
+                                                    Console.WriteLine(employee.EmployeeName);
+                                                    Console.WriteLine(employee.Profession);
+                                                }
+                                            }
+                                            break;
+                                        case 4:
+                                            //cooks
+                                            foreach (var employee in unordererdStaff)
+                                            {
+                                                string professionUpper = employee.Profession.ToUpper();
+                                                if (professionUpper == "COOK")
+                                                {
+                                                    Console.WriteLine(employee.EmployeeName);
+                                                    Console.WriteLine(employee.Profession);
+                                                }
+                                            }
+                                            break;
+                                        case 5:
+                                            //technicians
+                                            foreach (var employee in unordererdStaff)
+                                            {
+                                                string professionUpper = employee.Profession.ToUpper();
+                                                if (professionUpper == "TECHNICIAN")
+                                                {
+                                                    Console.WriteLine(employee.EmployeeName);
+                                                    Console.WriteLine(employee.Profession);
+                                                }
+                                            }
+                                            break;
+                                        case 6:
+                                            break;
                                     }
                                     break;
                             }
